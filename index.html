@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SS Software Solutions | Freelance Software Developer & Solutions Provider</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#02061c',
+                            900: '#030B2E',
+                            800: '#071440',
+                            700: '#0e2263',
+                        },
+                        brand: {
+                            blue: '#1D4ED8',
+                            brightBlue: '#2563EB',
+                            purple: '#6D28D9',
+                            violet: '#7C3AED',
+                            yellow: '#FACC15',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom circuit/grid background for dark hero sections */
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(37, 99, 235, 0.08) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #60A5FA 0%, #A78BFA 50%, #C084FC 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-brand {
+            background: linear-gradient(135deg, #1D4ED8 0%, #6D28D9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism */
+        .glass-dark {
+            background: rgba(7, 20, 64, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Glowing Card Border on Hover */
+        .glow-card {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .glow-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -10px rgba(37, 99, 235, 0.18), 0 0 0 1px rgba(109, 40, 217, 0.3);
+        }
+
+        /* Smooth custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030B2E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #1D4ED8, #6D28D9);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden selection:bg-brand-purple selection:text-white">
+
+    <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-navy-900/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo & Name -->
+                <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+                    <!-- Geometric SS Gradient Logo SVG -->
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 p-[2px] shadow-lg shadow-blue-600/30 group-hover:shadow-purple-600/40 transition-all">
+                        <div class="w-full h-full bg-navy-900 rounded-[10px] flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-blue-600/20 to-purple-600/30"></div>
+                            <span class="font-display font-extrabold text-xl tracking-tighter bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent relative z-10">SS</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-lg sm:text-xl text-white leading-tight tracking-tight">SS Software</span>
+                        <span class="text-[11px] font-semibold tracking-widest uppercase text-blue-300">Solutions</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Home</a>
+                    <a href="#services" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Services</a>
+                    <a href="#why-us" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Why Us</a>
+                    <a href="#portfolio" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Portfolio</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Contact</a>
+                </nav>
+
+                <!-- Hire Me CTA Button (Desktop) -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white text-sm font-semibold shadow-lg shadow-blue-600/25 hover:shadow-purple-600/40 transition-all transform hover:-translate-y-0.5">
+                        <span>Hire Me</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors focus:outline-none">
+                    <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-white/10 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-white">Home</a>
+            <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-white">Services</a>
+            <a href="#why-us" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-white">Why Us</a>
+            <a href="#portfolio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-white">Portfolio</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-white">Contact</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-link w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold shadow-lg">
+                    <span>Hire Me</span>
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-navy-900 overflow-hidden bg-grid-pattern">
+        <!-- Glowing Background Orbs -->
+        <div class="absolute top-10 left-[-10%] w-96 h-96 bg-blue-600/25 rounded-full blur-[120px] pointer-events-none animate-pulse-slow"></div>
+        <div class="absolute bottom-10 right-[-10%] w-[28rem] h-[28rem] bg-purple-600/25 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" style="animation-delay: 2s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Accent Pill / Motto -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/15 backdrop-blur-sm mb-6">
+                        <span class="w-2 h-2 rounded-full bg-brand-yellow animate-ping"></span>
+                        <span class="text-xs sm:text-sm font-semibold tracking-wide text-slate-200">
+                            Innovate &bull; Automate &bull; <span class="text-brand-yellow font-bold">Grow</span>
+                        </span>
+                    </div>
+
+                    <!-- Main Headline -->
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12] mb-5">
+                        SS Software <br class="hidden sm:block">
+                        <span class="text-gradient">Solutions</span>
+                    </h1>
+
+                    <!-- Subtitle / Role & Tagline -->
+                    <p class="text-lg sm:text-xl font-medium text-blue-200 mb-3">
+                        Freelance Software Developer &amp; Solutions Provider
+                    </p>
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        <span class="italic text-white font-medium">&ldquo;Turn Your Ideas into Smart Solutions.&rdquo;</span> We build custom software, modern websites, mobile apps, and automation tools tailored to scale your business.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold shadow-xl shadow-blue-600/30 transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-rocket text-sm"></i>
+                            <span>Start a Project</span>
+                        </a>
+                        <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/15 font-semibold backdrop-blur-sm transition-all">
+                            <i class="fa-solid fa-layer-group text-sm text-blue-400"></i>
+                            <span>View Services</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Direct Contact Line -->
+                    <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-slate-300">
+                        <a href="tel:+916207512207" class="flex items-center gap-2 hover:text-brand-yellow transition-colors">
+                            <i class="fa-solid fa-phone text-blue-400"></i>
+                            <span>+91 6207512207</span>
+                        </a>
+                        <a href="mailto:ssoftwaressm@gmail.com" class="flex items-center gap-2 hover:text-brand-yellow transition-colors">
+                            <i class="fa-solid fa-envelope text-purple-400"></i>
+                            <span>ssoftwaressm@gmail.com</span>
+                        </a>
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-brand-yellow"></i>
+                            <span>Bihar, India</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Hero Right Visual: Stylized Code Editor / Laptop Mockup -->
+                <div class="lg:col-span-5 relative animate-float">
+                    <!-- Decorative glowing backdrop -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-blue-600/30 to-purple-600/30 rounded-3xl blur-2xl transform rotate-3"></div>
+                    
+                    <div class="relative glass-dark rounded-2xl overflow-hidden shadow-2xl border border-white/15">
+                        <!-- Window Header -->
+                        <div class="flex items-center justify-between px-4 py-3 bg-navy-950/80 border-b border-white/10">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400">smart-solution.js</span>
+                            <i class="fa-solid fa-code text-blue-400 text-xs"></i>
+                        </div>
+
+                        <!-- Code Content -->
+                        <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+<pre class="text-slate-300"><code><span class="text-purple-400">const</span> <span class="text-blue-400">businessGoal</span> = {
+  <span class="text-sky-300">company</span>: <span class="text-emerald-300">"SS Software Solutions"</span>,
+  <span class="text-sky-300">location</span>: <span class="text-emerald-300">"Bihar, India"</span>,
+  <span class="text-sky-300">mission</span>: <span class="text-amber-300">"Innovate • Automate • Grow"</span>,
+  <span class="text-sky-300">services</span>: [
+    <span class="text-emerald-300">"Custom Software"</span>,
+    <span class="text-emerald-300">"Web & Mobile Apps"</span>,
+    <span class="text-emerald-300">"Business Automation"</span>
+  ],
+  <span class="text-blue-400">deliver</span>: <span class="text-purple-400">async</span> (idea) => {
+    <span class="text-purple-400">return await</span> buildSmartSolution(idea);
+  }
+};</code></pre>
+                        </div>
+
+                        <!-- Bottom Status Badge inside Mockup -->
+                        <div class="px-5 py-3 bg-gradient-to-r from-blue-600/20 to-purple-600/20 border-t border-white/10 flex items-center justify-between">
+                            <div class="flex items-center gap-2 text-xs text-emerald-300 font-medium">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                Build Successful &bull; Ready to Deploy
+                            </div>
+                            <span class="text-xs font-semibold text-brand-yellow">&lt;/&gt; 100% Custom</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. TRUST / VALUE HIGHLIGHTS BAR ==================== -->
+    <section id="why-us" class="relative z-20 -mt-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="bg-gradient-to-r from-navy-800 via-navy-700 to-navy-800 rounded-2xl shadow-2xl border border-white/10 p-6 sm:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 divide-y md:divide-y-0 md:divide-x divide-white/10">
+                    
+                    <!-- Highlight 1 -->
+                    <div class="flex items-center gap-4 pt-2 md:pt-0">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white text-2xl shrink-0 shadow-lg shadow-blue-600/30">
+                            <i class="fa-solid fa-rocket"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-lg">High Quality Work</h3>
+                            <p class="text-sm text-slate-300 mt-0.5">Clean code, modern UI &amp; scalable architecture.</p>
+                        </div>
+                    </div>
+
+                    <!-- Highlight 2 -->
+                    <div class="flex items-center gap-4 pt-6 md:pt-0 md:pl-8">
+                        <div class="w-14 h-14 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-brand-yellow text-2xl shrink-0">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-lg">On-Time Delivery</h3>
+                            <p class="text-sm text-slate-300 mt-0.5">Milestone-driven execution without delays.</p>
+                        </div>
+                    </div>
+
+                    <!-- Highlight 3 -->
+                    <div class="flex items-center gap-4 pt-6 md:pt-0 md:pl-8">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-600 flex items-center justify-center text-white text-2xl shrink-0 shadow-lg shadow-purple-600/30">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-lg">Affordable Pricing</h3>
+                            <p class="text-sm text-slate-300 mt-0.5">Transparent rates built for startups &amp; SMBs.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SERVICES SECTION ==================== -->
+    <section id="services" class="py-20 lg:py-28 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-brand-blue text-xs font-bold uppercase tracking-wider mb-3">
+                    Our Services
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight mb-4">
+                    Smart Digital Solutions for <span class="text-gradient-brand">Modern Businesses</span>
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    From custom desktop &amp; cloud software to responsive websites and automation, we turn your operational challenges into smooth digital workflows.
+                </p>
+            </div>
+
+            <!-- 5-Card Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                
+                <!-- Service 1 -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm glow-card flex flex-col">
+                    <div class="w-13 h-13 w-14 h-14 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-navy-900 mb-3">Custom Software Development</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                        Tailor-made billing, inventory, ERP, and management software designed specifically around your unique business workflow.
+                    </p>
+                    <a href="#contact" onclick="selectService('Custom Software Development')" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-purple mt-5 group">
+                        <span>Request Quote</span>
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm glow-card flex flex-col">
+                    <div class="w-14 h-14 rounded-xl bg-purple-50 text-brand-purple flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-navy-900 mb-3">Web &amp; Mobile App Development</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                        Fast, scalable web applications and cross-platform Android/iOS mobile apps that give your customers a seamless experience.
+                    </p>
+                    <a href="#contact" onclick="selectService('Web & Mobile App Development')" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-purple mt-5 group">
+                        <span>Request Quote</span>
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm glow-card flex flex-col">
+                    <div class="w-14 h-14 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-navy-900 mb-3">Business Automation Solutions</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                        Save hours of manual work with automated reporting, WhatsApp/Email alerts, data syncing, and smart workflow scripts.
+                    </p>
+                    <a href="#contact" onclick="selectService('Business Automation Solutions')" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-purple mt-5 group">
+                        <span>Request Quote</span>
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm glow-card flex flex-col">
+                    <div class="w-14 h-14 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-navy-900 mb-3">Website Development</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                        Modern, mobile-first, SEO-friendly business websites, portfolios, and landing pages engineered to convert visitors into leads.
+                    </p>
+                    <a href="#contact" onclick="selectService('Website Development')" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-purple mt-5 group">
+                        <span>Request Quote</span>
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm glow-card flex flex-col">
+                    <div class="w-14 h-14 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-navy-900 mb-3">Software Training &amp; Consulting</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                        Hands-on technical training, project mentorship, and practical consulting to help teams and students master modern tools.
+                    </p>
+                    <a href="#contact" onclick="selectService('Software Training & Consulting')" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-purple mt-5 group">
+                        <span>Request Quote</span>
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Highlight CTA Card to balance the 3-col grid -->
+                <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-purple-900 rounded-2xl p-7 text-white shadow-xl flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-blue-500/20 rounded-full blur-2xl"></div>
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-yellow/20 text-brand-yellow text-xs font-bold mb-4">Custom Requirement?</span>
+                        <h3 class="font-display text-xl font-bold mb-3">Have a Unique Idea in Mind?</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Tell us about your project requirements and get a free consultation and estimated timeline directly from us.
+                        </p>
+                    </div>
+                    <a href="#contact" class="mt-6 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-navy-900 font-bold text-sm hover:bg-brand-yellow transition-colors">
+                        <span>Let's Discuss Your Idea</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. PORTFOLIO / SAMPLE PROJECTS ==================== -->
+    <section id="portfolio" class="py-20 lg:py-28 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="max-w-2xl">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-purple-100 text-brand-purple text-xs font-bold uppercase tracking-wider mb-3">
+                        Portfolio &bull; Sample Showcase
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
+                        Representative Work &amp; <span class="text-gradient-brand">Solutions</span>
+                    </h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                        A curated showcase of sample solutions crafted for local businesses, coaching institutes, retail shops, and startups.
+                    </p>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="portfolio-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-navy-900 text-white transition-all">All</button>
+                    <button data-filter="web" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Web Apps</button>
+                    <button data-filter="software" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Software</button>
+                    <button data-filter="automation" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Automation</button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="projects-grid">
+                
+                <!-- Project 1 -->
+                <div class="project-card group bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 hover:shadow-xl transition-all flex flex-col" data-category="software">
+                    <div class="h-44 bg-gradient-to-br from-navy-900 to-blue-800 p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-white/15 backdrop-blur-sm text-[11px] font-semibold text-white uppercase tracking-wide">Sample Showcase</span>
+                            <i class="fa-solid fa-file-invoice-dollar text-2xl text-blue-300/70"></i>
+                        </div>
+                        <h4 class="font-display text-xl font-bold text-white relative z-10">SmartBill Pro POS &amp; Inventory</h4>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow">
+                            Fast GST billing, stock tracking, and daily profit/loss reporting software designed for retail shops and wholesalers.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-brand-blue text-xs font-medium">Custom Software</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-medium">SQL</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-medium">Desktop/Web</span>
+                        </div>
+                        <button onclick="openProjectModal('SmartBill Pro POS & Inventory', 'Software Solution', 'Complete GST-ready billing and inventory management system tailored for local shops and distributors. Features include barcode support, low-stock alerts, automated PDF invoice generation, and daily sales analytics.', ['GST Billing & Invoicing', 'Real-time Stock Tracking', 'Customer Credit Ledger', 'Exportable Monthly Reports'])" class="w-full py-2.5 rounded-xl border border-slate-300 text-navy-900 font-semibold text-sm hover:bg-navy-900 hover:text-white hover:border-navy-900 transition-colors">
+                            View Project Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card group bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 hover:shadow-xl transition-all flex flex-col" data-category="web">
+                    <div class="h-44 bg-gradient-to-br from-purple-900 to-indigo-700 p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-white/15 backdrop-blur-sm text-[11px] font-semibold text-white uppercase tracking-wide">Sample Showcase</span>
+                            <i class="fa-solid fa-graduation-cap text-2xl text-purple-300/70"></i>
+                        </div>
+                        <h4 class="font-display text-xl font-bold text-white relative z-10">EduTrack Coaching Portal</h4>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow">
+                            All-in-one web platform for coaching institutes to manage student admissions, attendance, fees, and online test results.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="px-2.5 py-1 rounded-lg bg-purple-100 text-brand-purple text-xs font-medium">Web App</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-medium">Dashboard</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-medium">Responsive</span>
+                        </div>
+                        <button onclick="openProjectModal('EduTrack Coaching Portal', 'Web Application', 'Modern institute management portal enabling teachers and admins to track student attendance, fee reminders, batch schedules, and publish exam scores online with a clean parent/student view.', ['Student Admission & ID Cards', 'Attendance & Fee Tracking', 'Batch Schedule Manager', 'SMS/WhatsApp Alert Ready'])" class="w-full py-2.5 rounded-xl border border-slate-300 text-navy-900 font-semibold text-sm hover:bg-navy-900 hover:text-white hover:border-navy-900 transition-colors">
+                            View Project Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card group bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 hover:shadow-xl transition-all flex flex-col" data-category="automation">
+                    <div class="h-44 bg-gradient-to-br from-blue-900 to-cyan-700 p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-white/15 backdrop-blur-sm text-[11px] font-semibold text-white uppercase tracking-wide">Sample Showcase</span>
+                            <i class="fa-solid fa-robot text-2xl text-cyan-300/70"></i>
+                        </div>
+                        <h4 class="font-display text-xl font-bold text-white relative z-10">AutoLead &amp; Invoice Bot</h4>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow">
+                            Automated workflow script that captures website inquiries, logs them into sheets, and triggers instant WhatsApp/Email replies.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="px-2.5 py-1 rounded-lg bg-cyan-100 text-cyan-800 text-xs font-medium">Automation</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-medium">API</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-medium">Workflows</span>
+                        </div>
+                        <button onclick="openProjectModal('AutoLead & Invoice Bot', 'Business Automation', 'Eliminates repetitive manual follow-ups by automatically syncing new leads from web forms into Google Sheets/CRM, sending instant welcome messages, and scheduling payment reminder notifications.', ['Instant Lead Capture Sync', 'Automated Email & WhatsApp Alerts', 'Zero Manual Data Entry', 'Daily Summary Digest'])" class="w-full py-2.5 rounded-xl border border-slate-300 text-navy-900 font-semibold text-sm hover:bg-navy-900 hover:text-white hover:border-navy-900 transition-colors">
+                            View Project Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card group bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 hover:shadow-xl transition-all flex flex-col" data-category="web">
+                    <div class="h-44 bg-gradient-to-br from-navy-800 to-purple-800 p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-white/15 backdrop-blur-sm text-[11px] font-semibold text-white uppercase tracking-wide">Sample Showcase</span>
+                            <i class="fa-solid fa-store text-2xl text-amber-300/70"></i>
+                        </div>
+                        <h4 class="font-display text-xl font-bold text-white relative z-10">LocalBiz Digital Storefront</h4>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow">
+                            Clean mobile-friendly catalog website with direct WhatsApp order checkout for local boutiques, bakeries, and service providers.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="px-2.5 py-1 rounded-lg bg-purple-100 text-brand-purple text-xs font-medium">Website</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-medium">SEO</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-medium">WhatsApp API</span>
+                        </div>
+                        <button onclick="openProjectModal('LocalBiz Digital Storefront', 'Website Development', 'Fast-loading business website designed to help local stores showcase products online and receive direct customer orders on WhatsApp without paying heavy marketplace commissions.', ['Mobile-First Product Catalog', 'One-Tap WhatsApp Checkout', 'Google Maps Integration', 'SEO Optimized Structure'])" class="w-full py-2.5 rounded-xl border border-slate-300 text-navy-900 font-semibold text-sm hover:bg-navy-900 hover:text-white hover:border-navy-900 transition-colors">
+                            View Project Details
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. ABOUT / APPROACH SECTION ==================== -->
+    <section class="py-16 lg:py-24 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-slate-200/80 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-blue-100 text-brand-blue text-xs font-bold uppercase tracking-wider mb-4">About SS Software Solutions</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900 mb-4">
+                        Dedicated Freelance Execution from <span class="text-gradient-brand">Bihar, India</span>
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        At <strong>SS Software Solutions</strong>, we believe great software should be practical, reliable, and accessible to every growing business. By working directly with you—with no middlemen or agency overhead—we ensure clear communication, rapid turnaround, and solutions built exactly for your goals.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        Whether you are a local shop owner looking to digitize billing, a coaching institute needing a management portal, or a startup launching your first web app, we are ready to help you <strong>Innovate, Automate &amp; Grow</strong>.
+                    </p>
+                </div>
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-navy-900 text-white text-center">
+                        <div class="font-display text-3xl font-extrabold text-brand-yellow mb-1">100%</div>
+                        <div class="text-xs text-slate-300 font-medium">Direct Communication</div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-gradient-to-br from-blue-600 to-purple-600 text-white text-center">
+                        <div class="font-display text-3xl font-extrabold mb-1">5+</div>
+                        <div class="text-xs text-blue-100 font-medium">Core Tech Services</div>
+                    </div>
+                    <div class="col-span-2 p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center gap-3">
+                        <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="text-sm font-semibold text-navy-900">Currently accepting new freelance projects</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. CONTACT SECTION & FORM ==================== -->
+    <section id="contact" class="py-20 lg:py-28 bg-navy-900 relative overflow-hidden bg-grid-pattern">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Section Heading -->
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-brand-yellow text-xs font-bold uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-handshake"></i> Get In Touch
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+                    Let&rsquo;s Build Something <span class="text-gradient">Great Together</span>
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg">
+                    Have a project in mind or need a quick quote? Fill out the form below or reach out directly via Phone, WhatsApp, or Email.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                
+                <!-- Left Column: Direct Contact Cards -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Phone Card -->
+                    <div class="glass-dark rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white text-xl shrink-0">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-blue-300">Call / WhatsApp</p>
+                            <a href="tel:+916207512207" class="font-display text-xl font-bold text-white hover:text-brand-yellow transition-colors block mt-0.5">+91 6207512207</a>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <a href="tel:+916207512207" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors">
+                                    <i class="fa-solid fa-phone-volume"></i> Call Now
+                                </a>
+                                <a href="https://wa.me/916207512207?text=Hello%20SS%20Software%20Solutions%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors">
+                                    <i class="fa-brands fa-whatsapp"></i> WhatsApp Chat
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Card -->
+                    <div class="glass-dark rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-600 flex items-center justify-center text-white text-xl shrink-0">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-purple-300">Email Address</p>
+                            <a href="mailto:ssoftwaressm@gmail.com" class="font-display text-lg sm:text-xl font-bold text-white hover:text-brand-yellow transition-colors block mt-0.5 break-all">ssoftwaressm@gmail.com</a>
+                            <p class="text-xs text-slate-400 mt-1">Fast response within 24 hours.</p>
+                        </div>
+                    </div>
+
+                    <!-- Location Card -->
+                    <div class="glass-dark rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-brand-yellow text-xl shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-amber-300">Location</p>
+                            <p class="font-display text-xl font-bold text-white mt-0.5">Bihar, India</p>
+                            <p class="text-xs text-slate-400 mt-1">Serving clients locally &amp; remotely across India.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Working Contact Form -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl p-6 sm:p-9 shadow-2xl">
+                        <h3 class="font-display text-2xl font-bold text-navy-900 mb-1">Send a Message</h3>
+                        <p class="text-slate-500 text-sm mb-6">Fill in your details below and we&rsquo;ll get back to you promptly.</p>
+
+                        <!-- Form -->
+                        <form id="contact-form" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <!-- Full Name -->
+                                <div>
+                                    <label for="fullName" class="block text-sm font-semibold text-navy-900 mb-1.5">Full Name <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="fullName" name="fullName" required placeholder="e.g., Rahul Kumar" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-navy-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:bg-white transition-all">
+                                </div>
+                                <!-- Email -->
+                                <div>
+                                    <label for="email" class="block text-sm font-semibold text-navy-900 mb-1.5">Email Address <span class="text-rose-500">*</span></label>
+                                    <input type="email" id="email" name="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-navy-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:bg-white transition-all">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <!-- Phone / WhatsApp -->
+                                <div>
+                                    <label for="phone" class="block text-sm font-semibold text-navy-900 mb-1.5">Phone / WhatsApp <span class="text-slate-400 font-normal">(Optional)</span></label>
+                                    <input type="tel" id="phone" name="phone" placeholder="+91 9876543210" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-navy-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:bg-white transition-all">
+                                </div>
+                                <!-- Service Needed -->
+                                <div>
+                                    <label for="service" class="block text-sm font-semibold text-navy-900 mb-1.5">Service Needed <span class="text-rose-500">*</span></label>
+                                    <select id="service" name="service" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:bg-white transition-all">
+                                        <option value="Custom Software Development">Custom Software Development</option>
+                                        <option value="Web & Mobile App Development">Web &amp; Mobile App Development</option>
+                                        <option value="Business Automation Solutions">Business Automation Solutions</option>
+                                        <option value="Website Development">Website Development</option>
+                                        <option value="Software Training & Consulting">Software Training &amp; Consulting</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Project Details / Message -->
+                            <div>
+                                <label for="message" class="block text-sm font-semibold text-navy-900 mb-1.5">Project Details / Message <span class="text-rose-500">*</span></label>
+                                <textarea id="message" name="message" rows="4" required placeholder="Briefly describe your idea, goals, or requirements..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-navy-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:bg-white transition-all resize-none"></textarea>
+                            </div>
+
+                            <!-- Validation Error Box -->
+                            <div id="form-error" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium flex items-center gap-2">
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                                <span id="form-error-text">Please fill in all required fields.</span>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" id="submit-btn" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold text-base shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2">
+                                <span>Send Message</span>
+                                <i class="fa-solid fa-paper-plane text-sm"></i>
+                            </button>
+                        </form>
+
+                        <!-- Success Confirmation Box (Hidden initially) -->
+                        <div id="form-success" class="hidden text-center py-6 space-y-5">
+                            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-2xl font-bold text-navy-900">Message Ready &amp; Received!</h4>
+                                <p class="text-slate-600 text-sm mt-1">Thank you for contacting SS Software Solutions. Here is a summary of your inquiry:</p>
+                            </div>
+
+                            <div id="submission-summary" class="text-left bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm text-slate-700 space-y-1.5">
+                                <!-- Filled dynamically by JS -->
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                                <a id="whatsapp-send-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors">
+                                    <i class="fa-brands fa-whatsapp text-base"></i> Send via WhatsApp
+                                </a>
+                                <a id="email-send-link" href="#" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition-colors">
+                                    <i class="fa-solid fa-envelope"></i> Send via Email
+                                </a>
+                            </div>
+
+                            <button type="button" onclick="resetContactForm()" class="text-xs font-semibold text-brand-blue hover:underline mt-2">
+                                Send another message
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. FOOTER ==================== -->
+    <footer class="bg-navy-950 text-slate-400 border-t border-white/10 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white font-display font-extrabold">SS</div>
+                        <span class="font-display font-bold text-lg text-white">SS Software Solutions</span>
+                    </div>
+                    <p class="text-sm leading-relaxed text-slate-400">
+                        Freelance Software Developer &amp; Solutions Provider. Turn Your Ideas into Smart Solutions.
+                    </p>
+                    <p class="text-xs font-semibold text-slate-300 mt-3">
+                        Innovate &bull; Automate &bull; <span class="text-brand-yellow">Grow</span>
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Our Services</a></li>
+                        <li><a href="#why-us" class="hover:text-white transition-colors">Why Choose Us</a></li>
+                        <li><a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact Form</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Direct Contact</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-blue-400"></i>
+                            <a href="tel:+916207512207" class="hover:text-white transition-colors">+91 6207512207</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-purple-400"></i>
+                            <a href="mailto:ssoftwaressm@gmail.com" class="hover:text-white transition-colors break-all">ssoftwaressm@gmail.com</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-location-dot text-brand-yellow"></i>
+                            <span>Bihar, India</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; <span id="current-year"></span> SS Software Solutions (Bihar, India). All rights reserved.</p>
+                <p>Built with quality &amp; care &bull; High Quality &bull; On-Time &bull; Affordable</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PROJECT DETAILS MODAL ==================== -->
+    <div id="project-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+            <button onclick="closeProjectModal()" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-blue-100 text-brand-blue text-xs font-bold uppercase mb-3">Category</span>
+            <h3 id="modal-title" class="font-display text-2xl font-bold text-navy-900 mb-3">Project Title</h3>
+            <p id="modal-desc" class="text-slate-600 text-sm leading-relaxed mb-5">Description</p>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Key Highlights</h4>
+            <ul id="modal-features" class="space-y-2 mb-6 text-sm text-navy-900"></ul>
+            <a href="#contact" onclick="closeProjectModal()" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold text-sm hover:opacity-95 transition-opacity">
+                <span>Request a Similar Solution</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Set dynamic footer year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.className = isHidden ? 'fa-solid fa-xmark text-xl' : 'fa-solid fa-bars text-xl';
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-xl';
+            });
+        });
+
+        // Portfolio Filter Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset active styling
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-navy-900', 'text-white');
+                    b.classList.add('bg-slate-100', 'text-slate-600');
+                });
+                btn.classList.remove('bg-slate-100', 'text-slate-600');
+                btn.classList.add('bg-navy-900', 'text-white');
+
+                const filter = btn.getAttribute('data-filter');
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Project Modal Logic
+        const modal = document.getElementById('project-modal');
+        function openProjectModal(title, category, desc, features) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-category').textContent = category;
+            document.getElementById('modal-desc').textContent = desc;
+            const list = document.getElementById('modal-features');
+            list.innerHTML = '';
+            features.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'flex items-center gap-2';
+                li.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500"></i> <span>${item}</span>`;
+                list.appendChild(li);
+            });
+            modal.classList.remove('hidden');
+        }
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+        }
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeProjectModal();
+        });
+
+        // Helper to pre-select service from Services cards
+        function selectService(serviceName) {
+            const select = document.getElementById('service');
+            if (select) select.value = serviceName;
+        }
+
+        // Interactive Contact Form Submission
+        const contactForm = document.getElementById('contact-form');
+        const formError = document.getElementById('form-error');
+        const formErrorText = document.getElementById('form-error-text');
+        const submitBtn = document.getElementById('submit-btn');
+        const formSuccess = document.getElementById('form-success');
+        const submissionSummary = document.getElementById('submission-summary');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formError.classList.add('hidden');
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value.trim();
+
+            // Basic validation
+            if (!fullName || !email || !message) {
+                formErrorText.textContent = 'Please fill in your name, email address, and project details.';
+                formError.classList.remove('hidden');
+                return;
+            }
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                formErrorText.textContent = 'Please enter a valid email address.';
+                formError.classList.remove('hidden');
+                return;
+            }
+
+            // Loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Sending...</span>`;
+
+            setTimeout(() => {
+                // Build summary
+                submissionSummary.innerHTML = `
+                    <p><strong>Name:</strong> ${escapeHtml(fullName)}</p>
+                    <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+                    ${phone ? `<p><strong>Phone:</strong> ${escapeHtml(phone)}</p>` : ''}
+                    <p><strong>Service:</strong> ${escapeHtml(service)}</p>
+                    <p><strong>Message:</strong> ${escapeHtml(message)}</p>
+                `;
+
+                // Build WhatsApp & Mailto links with prefilled message
+                const rawText = `Hello SS Software Solutions,\n\nName: ${fullName}\nEmail: ${email}\nPhone: ${phone || 'N/A'}\nService: ${service}\nMessage: ${message}`;
+                document.getElementById('whatsapp-send-link').href = `https://wa.me/916207512207?text=${encodeURIComponent(rawText)}`;
+                document.getElementById('email-send-link').href = `mailto:ssoftwaressm@gmail.com?subject=${encodeURIComponent('New Inquiry: ' + service)}&body=${encodeURIComponent(rawText)}`;
+
+                // Show confirmation
+                contactForm.classList.add('hidden');
+                formSuccess.classList.remove('hidden');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<span>Send Message</span> <i class="fa-solid fa-paper-plane text-sm"></i>`;
+            }, 800);
+        });
+
+        function resetContactForm() {
+            contactForm.reset();
+            formSuccess.classList.add('hidden');
+            contactForm.classList.remove('hidden');
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, function(m) {
+                return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+            });
+        }
+    </script>
+</body>
+</html>
